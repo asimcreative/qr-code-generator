@@ -1,0 +1,34 @@
+{
+  "name": "qr-code-generator",
+  "version": "1.0.0",
+  "description": "Free QR code generator with its own encoder: URL, WiFi, WhatsApp, vCard, payment and bank presets, error correction L/M/Q/H, versions 1 to 40, custom colours, logo-safe area, PNG and SVG download. Runs entirely in the browser.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "qr code generator",
+    "qr code",
+    "qrcode",
+    "wifi qr code",
+    "whatsapp qr code",
+    "vcard qr code",
+    "reed-solomon",
+    "svg"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/qr-code-generator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/qr-code-generator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/qr-code-generator/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
