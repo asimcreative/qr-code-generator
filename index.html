@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Code Generator: free, private, with WiFi, WhatsApp and vCard presets</title>
+  <meta name="description" content="Free, open-source QR code generator that runs in your browser. Make QR codes for links, WiFi, WhatsApp, contacts (vCard), UPI and bank details. Pick error correction L/M/Q/H, colours and a logo, then download PNG or SVG. No sign-up, nothing uploaded.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://asimcreative.github.io/qr-code-generator/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QR Code Generator by Asim Saleem">
+  <meta property="og:title" content="QR Code Generator: free, private, with WiFi, WhatsApp and vCard presets">
+  <meta property="og:description" content="Make QR codes for links, WiFi, WhatsApp, contacts, UPI and bank details. Custom colours, logo-safe area, PNG and SVG download. Runs in your browser; nothing is uploaded.">
+  <meta property="og:url" content="https://asimcreative.github.io/qr-code-generator/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="QR Code Generator: free, private, with WiFi, WhatsApp and vCard presets">
+  <meta name="twitter:description" content="QR codes for links, WiFi, WhatsApp, contacts and payments. Colours, logo, PNG and SVG. Runs in your browser.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "QR Code Generator",
+    "url": "https://asimcreative.github.io/qr-code-generator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved or system theme before first paint to avoid a flash.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('qrg-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-logo" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 19.5h1M19.5 14v1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.4-1.7M2 9.4a15 15 0 0 1 4.3-2.8M22 9.4A15 15 0 0 0 11 5.6M12 20h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 16-4.5-4.5-8.5 8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.5M12 17h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#tool">Skip to the generator</a>
+
+  <noscript>
+    <div class="noscript-banner">This tool needs JavaScript. Everything runs locally in your browser; nothing is sent anywhere.</div>
+  </noscript>
+
+  <div class="file-banner" id="file-banner" hidden>
+    This page uses JavaScript modules, which browsers do not load from <code>file://</code>.
+    Run <code>npx serve .</code> in this folder and open the address it prints.
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="QR Code Generator, home">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-logo"/></svg></span>
+        <span class="brand-name">QR Code Generator <span>by Asim Saleem</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/asimcreative/qr-code-generator" aria-label="Source code on GitHub">
+          <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free and open source</p>
+      <h1 id="hero-title">QR codes that <span class="accent">scan first time</span></h1>
+      <p class="lede">
+        Links, WiFi, WhatsApp, contact cards, UPI and bank details. Choose the error correction,
+        colours and a logo, check it will still scan, then download a PNG or SVG.
+      </p>
+      <ul class="chips" aria-label="Highlights">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Nothing is uploaded</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg> Works offline</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> No tracking, no expiry</li>
+      </ul>
+    </section>
+
+    <div class="wrap workspace">
+      <div class="column">
+        <section class="panel" id="tool" aria-labelledby="content-title" tabindex="-1">
+          <h2 id="content-title">What should the code hold?</h2>
+          <fieldset class="preset-picker" id="preset-picker">
+            <legend class="sr-only">Content type</legend>
+          </fieldset>
+          <form class="fields" id="fields" autocomplete="off" novalidate></form>
+          <div class="messages" id="content-messages" aria-live="polite"></div>
+          <details class="payload">
+            <summary>Encoded text <span class="hint" id="payload-stats"></span></summary>
+            <pre class="payload-text" id="payload-text" tabindex="0" aria-label="Text stored in the QR code"></pre>
+          </details>
+        </section>
+
+        <section class="panel" aria-labelledby="style-title">
+          <h2 id="style-title">Style and error correction</h2>
+          <form class="options" id="options" novalidate>
+            <fieldset class="field">
+              <legend>Error correction</legend>
+              <div class="segmented ec-switch" id="ec-switch">
+                <label><input type="radio" name="ecLevel" value="L"><span>L <small>7%</small></span></label>
+                <label><input type="radio" name="ecLevel" value="M"><span>M <small>15%</small></span></label>
+                <label><input type="radio" name="ecLevel" value="Q"><span>Q <small>25%</small></span></label>
+                <label><input type="radio" name="ecLevel" value="H"><span>H <small>30%</small></span></label>
+              </div>
+              <p class="hint">Higher levels survive scratches, dirt and logos, but make the code denser.</p>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="fg-text">Code colour</label>
+                <div class="color-input">
+                  <input type="color" id="fg" aria-label="Pick the code colour">
+                  <input type="text" id="fg-text" inputmode="text" maxlength="7" spellcheck="false">
+                </div>
+              </div>
+              <div class="field">
+                <label for="bg-text">Background</label>
+                <div class="color-input">
+                  <input type="color" id="bg" aria-label="Pick the background colour">
+                  <input type="text" id="bg-text" inputmode="text" maxlength="7" spellcheck="false">
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="check"><input type="checkbox" id="transparent"> Transparent background</label>
+              <button class="btn btn-ghost btn-sm" type="button" id="reset-colors">Reset to black on white</button>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="margin">Quiet zone (white border)</label>
+                <span class="hint"><output id="margin-out" for="margin">4</output> modules</span>
+              </div>
+              <input type="range" id="margin" min="0" max="10" step="1">
+              <p class="hint">The standard asks for 4. Go lower only if the code sits on a plain, light area.</p>
+            </div>
+
+            <fieldset class="field logo-field">
+              <legend>Logo in the middle</legend>
+              <div class="logo-row">
+                <label class="btn btn-ghost btn-sm file-btn">
+                  <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+                  <span id="logo-label">Choose image</span>
+                  <input type="file" id="logo-file" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif">
+                </label>
+                <img class="logo-thumb" id="logo-thumb" alt="" hidden>
+                <button class="btn btn-ghost btn-sm" type="button" id="logo-remove" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Remove
+                </button>
+              </div>
+              <div class="logo-controls" id="logo-controls" hidden>
+                <div class="field-head">
+                  <label for="logo-scale">Logo size</label>
+                  <span class="hint"><output id="logo-scale-out" for="logo-scale">20%</output> of the width, <span id="logo-safe"></span></span>
+                </div>
+                <input type="range" id="logo-scale" min="5" max="30" step="1">
+                <div class="field-head">
+                  <label for="logo-padding">Space around the logo</label>
+                  <span class="hint"><output id="logo-padding-out" for="logo-padding">1</output> modules</span>
+                </div>
+                <input type="range" id="logo-padding" min="0" max="3" step="1">
+              </div>
+              <label class="check"><input type="checkbox" id="auto-raise"> Switch to level H when I add a logo</label>
+              <p class="hint">The modules under the logo are cleared, and error correction rebuilds them. The tool works out how big the logo can be.</p>
+            </fieldset>
+
+            <details class="advanced">
+              <summary>Advanced</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label for="min-version">Smallest version</label>
+                  <select id="min-version"></select>
+                </div>
+                <div class="field">
+                  <label for="mask">Mask pattern</label>
+                  <select id="mask">
+                    <option value="-1">Automatic (best)</option>
+                    <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                    <option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mode">Encoding</label>
+                <select id="mode">
+                  <option value="optimal">Mixed modes (smallest code)</option>
+                  <option value="auto">One mode for all text</option>
+                  <option value="byte">Byte mode only (UTF-8)</option>
+                </select>
+              </div>
+              <label class="check"><input type="checkbox" id="boost"> Raise error correction for free when the code does not grow</label>
+              <button class="btn btn-ghost btn-sm" type="button" id="reset-all">Reset all style options</button>
+            </details>
+          </form>
+        </section>
+      </div>
+
+      <aside class="panel preview-panel" aria-labelledby="preview-title">
+        <div class="panel-title">
+          <h2 id="preview-title">Preview</h2>
+          <span class="badge" id="scan-badge" hidden></span>
+        </div>
+        <div class="preview-frame" id="preview-frame">
+          <div class="preview" id="preview" role="img" aria-label="QR code preview"></div>
+          <p class="preview-empty" id="preview-empty" hidden></p>
+        </div>
+        <dl class="facts" id="facts">
+          <div><dt>Version</dt><dd id="fact-version">-</dd></div>
+          <div><dt>Modules</dt><dd id="fact-size">-</dd></div>
+          <div><dt>Level</dt><dd id="fact-level">-</dd></div>
+          <div><dt>Mask</dt><dd id="fact-mask">-</dd></div>
+          <div><dt>Data used</dt><dd id="fact-data">-</dd></div>
+          <div><dt>Print at least</dt><dd id="fact-print">-</dd></div>
+        </dl>
+        <div class="messages" id="scan-messages" aria-live="polite"></div>
+
+        <div class="field export-size">
+          <label for="png-size">PNG size</label>
+          <select id="png-size">
+            <option value="256">256 × 256 px</option>
+            <option value="512">512 × 512 px</option>
+            <option value="1024">1024 × 1024 px</option>
+            <option value="2048">2048 × 2048 px (print)</option>
+            <option value="4096">4096 × 4096 px (poster)</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="download-png" aria-keyshortcuts="Control+S">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>PNG
+          </button>
+          <button class="btn btn-primary" type="button" id="download-svg" aria-keyshortcuts="Control+Shift+S">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>SVG
+          </button>
+          <button class="btn btn-ghost" type="button" id="copy-png">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy image
+          </button>
+          <button class="btn btn-ghost" type="button" id="copy-svg">
+            <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Copy SVG
+          </button>
+        </div>
+        <p class="hint tip">Test the code with two different phones before you print a large batch.</p>
+      </aside>
+    </div>
+
+    <div class="wrap info">
+      <section class="panel" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>Your text is split into numeric, alphanumeric and byte (UTF-8) segments, whichever mix needs the fewest bits.</li>
+          <li>The smallest of the 40 versions that fits at your error correction level is chosen.</li>
+          <li>Reed-Solomon error correction codewords are added to each block, then the blocks are interleaved.</li>
+          <li>All eight mask patterns are scored with the four penalty rules from ISO/IEC 18004, and the best one is kept.</li>
+        </ol>
+        <p class="hint">The encoder is written from scratch in plain JavaScript and checked against reference symbols module by module.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="tips-title">
+        <h2 id="tips-title">Printing tips</h2>
+        <ul class="steps">
+          <li>Dark code on a light background. Many scanner apps cannot read inverted (light on dark) codes.</li>
+          <li>Keep the quiet zone. A border of 4 modules helps cameras find the code on busy packaging.</li>
+          <li>For posters, make the code about a tenth as wide as the scanning distance: 30 cm wide for 3 metres.</li>
+          <li>Use SVG for print and signage. It stays sharp at any size.</li>
+        </ul>
+      </section>
+
+      <section class="panel faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions</h2>
+        <details>
+          <summary>Do these QR codes expire?</summary>
+          <p>No. The content is stored inside the code itself, not behind a short link, so it works for as long as the printout lasts.</p>
+        </details>
+        <details>
+          <summary>Is my WiFi password sent anywhere?</summary>
+          <p>No. Everything happens in your browser, and the page makes no network requests. Only your style choices are saved, on this device.</p>
+        </details>
+        <details>
+          <summary>Why does the WhatsApp number change to 92...?</summary>
+          <p>WhatsApp links need the full international number without + or leading zeros. A local Pakistani number such as 0300 0000000 becomes 923000000000.</p>
+        </details>
+        <details>
+          <summary>Can a bank app pay from the bank details code?</summary>
+          <p>No. It stores the account title, IBAN and amount as readable text that the customer can copy. The UPI preset makes a <code>upi://pay</code> link that UPI apps can act on.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="privacy">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span>Nothing leaves your browser. No uploads, no tracking.</span>
+      </p>
+      <p>
+        Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a>
+        &middot; <a href="https://github.com/asimcreative/qr-code-generator">Source on GitHub</a>
+      </p>
+    </div>
+    <div class="wrap">
+      <p class="disclaimer">QR Code is a registered trademark of DENSO WAVE INCORPORATED.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('file-banner').hidden = false;
+    }
+  </script>
+</body>
+</html>
