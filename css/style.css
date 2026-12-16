@@ -389,6 +389,7 @@ p {
 }
 
 .hero h1 {
+  text-wrap: balance;
   max-width: 18ch;
   margin: 18px auto 0;
   font-size: clamp(2rem, 5.4vw, 3.4rem);
@@ -852,6 +853,10 @@ input[type="range"] {
   gap: 16px;
 }
 
+.field-row .field + .field {
+  margin-top: 0;
+}
+
 .options .field-row + .field,
 .options .field + .field-row,
 .options .field-row + .field-row {
@@ -1215,6 +1220,11 @@ details > summary::marker {
   margin-top: 14px;
 }
 
+.actions .btn {
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
 .tip {
   margin-top: 14px;
 }
@@ -1261,9 +1271,22 @@ details > summary::marker {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Phones: content, then the preview, then the style options. */
+  .column {
+    display: contents;
+  }
+
+  #tool {
+    order: 1;
+  }
+
   .preview-panel {
     position: static;
-    grid-row: 1;
+    order: 2;
+  }
+
+  .column > .panel:not(#tool) {
+    order: 3;
   }
 }
 
@@ -1283,6 +1306,10 @@ details > summary::marker {
 
   .ec-switch span {
     padding: 6px 8px;
+  }
+
+  .actions .btn {
+    font-size: 0.9rem;
   }
 }
 
