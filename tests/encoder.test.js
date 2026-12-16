@@ -66,7 +66,7 @@ test('round trip: every version and level reads back the same text', () => {
 test('round trip with mixed modes and Unicode', () => {
   const texts = [
     'HELLO WORLD', '01234567', 'https://www.asimsaleem.dev/projects', 'اردو: سلام 123456789012',
-    'Price: PKR 1,250 only — 12345678901234567890', '😀 emoji', 'a', '', 'WIFI:T:WPA;S:Cafe;P:p@ss\;word;;',
+    'Price: PKR 1,250 only — 12345678901234567890', '😀 emoji', 'a', '', 'WIFI:T:WPA;S:Cafe;P:p@ss\\;word;;',
   ];
   for (const t of texts) {
     for (const mode of ['optimal', 'auto']) {
