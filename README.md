@@ -1,10 +1,14 @@
-# QR Code Generator (free, offline, with WiFi, WhatsApp and vCard)
+# QR Code Generator: free online QR code generator with WiFi, WhatsApp and vCard
 
-A free, open-source QR code generator that runs entirely in your browser. Make QR codes for website links, WiFi networks, WhatsApp chats, contact cards (vCard), calls, SMS, email, UPI payments, bank details (IBAN) and map locations. Choose error correction L, M, Q or H, set colours, add a logo, and download a PNG or SVG. The QR encoder is written from scratch in plain JavaScript with no libraries, and it is tested module by module against reference symbols.
+QR Code Generator is a free, open-source QR code generator for businesses, shops and anyone who needs a scannable code, and it runs entirely in your browser. Make QR codes for website links, WiFi networks, WhatsApp chats, contact cards (vCard), calls, SMS, email, UPI payments, bank details (IBAN) and map locations. Choose error correction L, M, Q or H, set colours, add a logo, and download a PNG or SVG. The QR encoder is written from scratch in plain JavaScript with no libraries, and it is tested module by module against reference symbols. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 **Live demo:** https://asimcreative.github.io/qr-code-generator/
 
+**Run locally:** `git clone https://github.com/asimcreative/qr-code-generator.git && cd qr-code-generator && npx serve .`
+
 [![CI](https://github.com/asimcreative/qr-code-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/qr-code-generator/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-00a67d) ![No build step](https://img.shields.io/badge/build-none-00a67d) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-00a67d) ![Tests: node --test](https://img.shields.io/badge/tests-node%20--test-00a67d)
+
+![QR Code Generator with the Website preset, a QR code preview with version, mask and print size, and the style and error correction options](docs/screenshot.png)
 
 ## Features
 
@@ -108,17 +112,41 @@ During development, codes were also decoded with an independent decoder: 300 ran
 
 ## FAQ
 
-**Do these QR codes expire?** No. These are static QR codes: the content is inside the code, not behind a redirect, so they work for as long as the print lasts.
+### Is this QR code generator free?
 
-**Why does this tool pick a different mask than another generator?** The standard describes the penalty rules in words, and encoders read rule 3 (finder-like patterns) and rule 4 (dark balance) slightly differently. Any of the eight masks gives a valid code; the chosen one just scores lowest under the rules used here. You can fix a mask in Advanced.
+Yes. It is free and open source under the MIT License, with no sign-up, no watermark and no tracking.
 
-**How big can my logo be?** It depends on the level and the data. The tool counts the codewords under the logo in each Reed-Solomon block and keeps the damage to 75% of what that block can repair, leaving room for print and camera errors. Level H allows the biggest logo, roughly a quarter to a third of the width.
+### How do I make a QR code for my WiFi?
 
-**Should I use a light code on a dark background?** Avoid it. Many scanner apps only look for dark modules on a light background. The tool warns you if the colours are inverted or the contrast is low.
+Choose the WiFi preset and enter the network name, password and security type (tick Hidden network if needed). The code uses the `WIFI:` format phone cameras understand, so guests scan it to join without typing the password.
 
-**Can a bank app pay from the bank details code?** No. It is readable text with the account title, IBAN and amount. Use the UPI preset for UPI apps.
+### How do I make a WhatsApp QR code?
 
-**Is Kanji mode supported?** No. Text in other scripts (Urdu, Arabic, Chinese, emoji) is stored as UTF-8 in byte mode, which current phone cameras read correctly.
+Choose the WhatsApp preset, enter the number and an optional message. The code holds a `wa.me` click-to-chat link; a local Pakistani number such as `0300 0000000` becomes `923000000000`.
+
+### Do these QR codes expire?
+
+No. These are static QR codes: the content is inside the code, not behind a redirect, so they work for as long as the print lasts.
+
+### Why does this tool pick a different mask than another generator?
+
+The standard describes the penalty rules in words, and encoders read rule 3 (finder-like patterns) and rule 4 (dark balance) slightly differently. Any of the eight masks gives a valid code; the chosen one just scores lowest under the rules used here. You can fix a mask in Advanced.
+
+### How big can my logo be?
+
+It depends on the level and the data. The tool counts the codewords under the logo in each Reed-Solomon block and keeps the damage to 75% of what that block can repair, leaving room for print and camera errors. Level H allows the biggest logo, roughly a quarter to a third of the width.
+
+### Should I use a light code on a dark background?
+
+Avoid it. Many scanner apps only look for dark modules on a light background. The tool warns you if the colours are inverted or the contrast is low.
+
+### Can a bank app pay from the bank details code?
+
+No. It is readable text with the account title, IBAN and amount. Use the UPI preset for UPI apps.
+
+### Is Kanji mode supported?
+
+No. Text in other scripts (Urdu, Arabic, Chinese, emoji) is stored as UTF-8 in byte mode, which current phone cameras read correctly.
 
 ## Project structure
 
