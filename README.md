@@ -108,23 +108,17 @@ During development, codes were also decoded with an independent decoder: 300 ran
 
 ## FAQ
 
-**Do these QR codes expire?**
-No. These are static QR codes: the content is inside the code, not behind a redirect, so they work for as long as the print lasts.
+**Do these QR codes expire?** No. These are static QR codes: the content is inside the code, not behind a redirect, so they work for as long as the print lasts.
 
-**Why does this tool pick a different mask than another generator?**
-The standard describes the penalty rules in words, and encoders read rule 3 (finder-like patterns) and rule 4 (dark balance) slightly differently. Any of the eight masks gives a valid code; the chosen one just scores lowest under the rules used here. You can fix a mask in Advanced.
+**Why does this tool pick a different mask than another generator?** The standard describes the penalty rules in words, and encoders read rule 3 (finder-like patterns) and rule 4 (dark balance) slightly differently. Any of the eight masks gives a valid code; the chosen one just scores lowest under the rules used here. You can fix a mask in Advanced.
 
-**How big can my logo be?**
-It depends on the level and the data. The tool counts the codewords under the logo in each Reed-Solomon block and keeps the damage to 75% of what that block can repair, leaving room for print and camera errors. Level H allows the biggest logo, roughly a quarter to a third of the width.
+**How big can my logo be?** It depends on the level and the data. The tool counts the codewords under the logo in each Reed-Solomon block and keeps the damage to 75% of what that block can repair, leaving room for print and camera errors. Level H allows the biggest logo, roughly a quarter to a third of the width.
 
-**Should I use a light code on a dark background?**
-Avoid it. Many scanner apps only look for dark modules on a light background. The tool warns you if the colours are inverted or the contrast is low.
+**Should I use a light code on a dark background?** Avoid it. Many scanner apps only look for dark modules on a light background. The tool warns you if the colours are inverted or the contrast is low.
 
-**Can a bank app pay from the bank details code?**
-No. It is readable text with the account title, IBAN and amount. Use the UPI preset for UPI apps.
+**Can a bank app pay from the bank details code?** No. It is readable text with the account title, IBAN and amount. Use the UPI preset for UPI apps.
 
-**Is Kanji mode supported?**
-No. Text in other scripts (Urdu, Arabic, Chinese, emoji) is stored as UTF-8 in byte mode, which current phone cameras read correctly.
+**Is Kanji mode supported?** No. Text in other scripts (Urdu, Arabic, Chinese, emoji) is stored as UTF-8 in byte mode, which current phone cameras read correctly.
 
 ## Project structure
 
