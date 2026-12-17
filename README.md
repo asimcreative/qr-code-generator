@@ -4,7 +4,7 @@ A free, open-source QR code generator that runs entirely in your browser. Make Q
 
 **Live demo:** https://asimcreative.github.io/qr-code-generator/
 
-![License: MIT](https://img.shields.io/badge/license-MIT-00a67d) ![No build step](https://img.shields.io/badge/build-none-00a67d) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-00a67d) ![Tests: node --test](https://img.shields.io/badge/tests-node%20--test-00a67d)
+[![CI](https://github.com/asimcreative/qr-code-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/qr-code-generator/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-00a67d) ![No build step](https://img.shields.io/badge/build-none-00a67d) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-00a67d) ![Tests: node --test](https://img.shields.io/badge/tests-node%20--test-00a67d)
 
 ## Features
 
