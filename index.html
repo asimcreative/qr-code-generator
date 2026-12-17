@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QR Code Generator: free, private, with WiFi, WhatsApp and vCard presets</title>
-  <meta name="description" content="Free, open-source QR code generator that runs in your browser. Make QR codes for links, WiFi, WhatsApp, contacts (vCard), UPI and bank details. Pick error correction L/M/Q/H, colours and a logo, then download PNG or SVG. No sign-up, nothing uploaded.">
+  <title>Free QR Code Generator: WiFi, WhatsApp, vCard, PNG and SVG</title>
+  <meta name="description" content="Free online QR code generator for links, WiFi, WhatsApp, vCard, UPI and bank details. Add a logo, pick colours, download PNG or SVG. Nothing is uploaded.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
@@ -14,25 +14,90 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="QR Code Generator by Asim Saleem">
-  <meta property="og:title" content="QR Code Generator: free, private, with WiFi, WhatsApp and vCard presets">
+  <meta property="og:title" content="Free QR Code Generator: WiFi, WhatsApp, vCard, PNG and SVG">
   <meta property="og:description" content="Make QR codes for links, WiFi, WhatsApp, contacts, UPI and bank details. Custom colours, logo-safe area, PNG and SVG download. Runs in your browser; nothing is uploaded.">
   <meta property="og:url" content="https://asimcreative.github.io/qr-code-generator/">
+  <meta property="og:image" content="https://asimcreative.github.io/qr-code-generator/docs/screenshot.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="QR Code Generator with a website QR code preview, presets, style options and PNG and SVG download buttons">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="QR Code Generator: free, private, with WiFi, WhatsApp and vCard presets">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free QR Code Generator: WiFi, WhatsApp, vCard, PNG and SVG">
   <meta name="twitter:description" content="QR codes for links, WiFi, WhatsApp, contacts and payments. Colours, logo, PNG and SVG. Runs in your browser.">
+  <meta name="twitter:image" content="https://asimcreative.github.io/qr-code-generator/docs/screenshot.png">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "QR Code Generator",
+    "alternateName": "Free QR code generator with WiFi, WhatsApp and vCard presets",
     "url": "https://asimcreative.github.io/qr-code-generator/",
+    "description": "Free, open-source QR code generator that runs in the browser. Makes QR codes for links, WiFi, WhatsApp, contact cards (vCard), calls, SMS, email, UPI, bank details and locations, with error correction L/M/Q/H, colours, a logo-safe area and PNG or SVG download.",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any",
+    "operatingSystem": "Any (web browser)",
+    "browserRequirements": "Requires JavaScript",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+    "image": "https://asimcreative.github.io/qr-code-generator/docs/screenshot.png",
+    "codeRepository": "https://github.com/asimcreative/qr-code-generator",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Asim Saleem",
+      "url": "https://www.asimsaleem.dev",
+      "sameAs": ["https://github.com/asimcreative", "https://www.linkedin.com/in/asimcreative"]
+    }
+  }
+  </script>
+
+  <script type="application/ld+json" id="faq-jsonld">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this QR code generator free, and do the codes expire?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is free and open source, with no sign-up. The codes are static: the content is stored inside the code itself, not behind a short link, so they never expire and work for as long as the printout lasts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I make a QR code for my WiFi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose the WiFi preset and enter the network name, password and security type (tick Hidden network if needed). The code uses the WIFI: format phone cameras understand, so guests scan it to join without typing the password."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I make a WhatsApp QR code?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose the WhatsApp preset, enter the number and an optional message. The code holds a wa.me click-to-chat link; a local Pakistani number such as 0300 0000000 becomes 923000000000, because WhatsApp links need the full international number."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I add a logo to my QR code?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The tool clears the modules under the logo, works out how much of the error correction each block can spare and tells you the largest safe logo size. Level H allows the biggest logo, and the finder and timing patterns are never covered."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my WiFi password or data sent anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Everything happens in your browser and the page makes no network requests. Only your style choices are saved, on this device; WiFi passwords and contact details are never stored."
+        }
+      }
+    ]
   }
   </script>
 
@@ -99,10 +164,10 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free and open source</p>
-      <h1 id="hero-title">QR codes that <span class="accent">scan first time</span></h1>
+      <h1 id="hero-title">Free QR code generator <span class="accent">for links, WiFi, WhatsApp and vCard</span></h1>
       <p class="lede">
-        Links, WiFi, WhatsApp, contact cards, UPI and bank details. Choose the error correction,
-        colours and a logo, check it will still scan, then download a PNG or SVG.
+        QR Code Generator is a free, open-source tool that makes QR codes for links, WiFi, WhatsApp, contact cards, UPI and bank details
+        in your browser. Choose the error correction, colours and a logo, check it will still scan, then download a PNG or SVG.
       </p>
       <ul class="chips" aria-label="Highlights">
         <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Nothing is uploaded</li>
@@ -299,26 +364,47 @@
         </ul>
       </section>
 
-      <section class="panel faq" aria-labelledby="faq-title">
-        <h2 id="faq-title">Questions</h2>
-        <details>
-          <summary>Do these QR codes expire?</summary>
-          <p>No. The content is stored inside the code itself, not behind a short link, so it works for as long as the printout lasts.</p>
-        </details>
-        <details>
-          <summary>Is my WiFi password sent anywhere?</summary>
-          <p>No. Everything happens in your browser, and the page makes no network requests. Only your style choices are saved, on this device.</p>
-        </details>
-        <details>
-          <summary>Why does the WhatsApp number change to 92...?</summary>
-          <p>WhatsApp links need the full international number without + or leading zeros. A local Pakistani number such as 0300 0000000 becomes 923000000000.</p>
-        </details>
-        <details>
-          <summary>Can a bank app pay from the bank details code?</summary>
-          <p>No. It stores the account title, IBAN and amount as readable text that the customer can copy. The UPI preset makes a <code>upi://pay</code> link that UPI apps can act on.</p>
-        </details>
+      <section class="panel" aria-labelledby="about-title">
+        <h2 id="about-title">About this tool</h2>
+        <p>
+          QR Code Generator is free and open source, built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>.
+          The QR encoder is written from scratch in plain JavaScript with no libraries and is tested module by module against reference symbols.
+        </p>
+        <p>
+          It covers links, WiFi, WhatsApp, contact cards (vCard 3.0), calls, SMS, email, UPI payments, bank details (IBAN) and map locations.
+          The page makes no network requests; only your style choices are saved, on this device. The source code is on
+          <a href="https://github.com/asimcreative/qr-code-generator">GitHub</a> under the MIT License.
+        </p>
       </section>
     </div>
+
+    <section class="wrap faq-section" aria-labelledby="faq-title">
+      <div class="panel faq">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Is this QR code generator free, and do the codes expire?</h3>
+            <p>It is free and open source, with no sign-up. The codes are static: the content is stored inside the code itself, not behind a short link, so they never expire and work for as long as the printout lasts.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I make a QR code for my WiFi?</h3>
+            <p>Choose the WiFi preset and enter the network name, password and security type (tick Hidden network if needed). The code uses the <code>WIFI:</code> format phone cameras understand, so guests scan it to join without typing the password.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I make a WhatsApp QR code?</h3>
+            <p>Choose the WhatsApp preset, enter the number and an optional message. The code holds a <code>wa.me</code> click-to-chat link; a local Pakistani number such as 0300 0000000 becomes 923000000000, because WhatsApp links need the full international number.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I add a logo to my QR code?</h3>
+            <p>Yes. The tool clears the modules under the logo, works out how much of the error correction each block can spare and tells you the largest safe logo size. Level H allows the biggest logo, and the finder and timing patterns are never covered.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is my WiFi password or data sent anywhere?</h3>
+            <p>No. Everything happens in your browser and the page makes no network requests. Only your style choices are saved, on this device; WiFi passwords and contact details are never stored.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
