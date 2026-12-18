@@ -57,6 +57,16 @@ test('phone numbers: Pakistani local, international and 00 prefixes', () => {
   assert.ok(normalisePhone('123').error);
 });
 
+test('phone numbers drop a trunk 0 written after the country code', () => {
+  const pk = normalisePhone('+92 0300 0000000');
+  assert.equal(pk.digits, '923000000000');
+  assert.match(pk.warning, /Removed the 0 after \+92/);
+  assert.equal(normalisePhone('0092 0300 0000000').digits, '923000000000');
+  assert.equal(normalisePhone('+44 (0)20 7946 0000').digits, '442079460000');
+  assert.equal(whatsappPayload({ phone: '+92 0300 0000000' }).payload, 'https://wa.me/923000000000');
+  assert.equal(normalisePhone('+92 300 0000000').warning, undefined);
+});
+
 test('whatsapp, call and sms links', () => {
   assert.equal(whatsappPayload({ phone: '0300 0000000' }).payload, 'https://wa.me/923000000000');
   assert.equal(

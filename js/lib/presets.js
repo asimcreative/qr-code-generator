@@ -78,18 +78,25 @@ export function normalisePhone(value, defaultCountry = '92') {
   const raw = clean(value);
   if (!raw) return { digits: '', error: 'Enter a phone number.' };
   if (/[^0-9+\s().-]/.test(raw)) return { digits: '', error: 'Use digits only, with an optional + at the start.' };
-  let digits = raw.replace(/[\s().-]/g, '');
+  // "+44 (0)20 ..." marks the trunk 0 that is dropped when dialling from abroad.
+  let digits = raw.replace(/\(0\)/g, '').replace(/[\s().-]/g, '');
   if (digits.indexOf('+') > 0) return { digits: '', error: 'The + sign can only be at the start.' };
   if (digits.startsWith('+')) digits = digits.slice(1);
   else if (digits.startsWith('00')) digits = digits.slice(2);
   else if (digits.startsWith('0') && defaultCountry) digits = defaultCountry + digits.slice(1);
+  let warning;
+  // "+92 0300 ..." is a common mistake; no Pakistani number starts with 0 after 92.
+  if (digits.startsWith('920')) {
+    digits = `92${digits.slice(3)}`;
+    warning = 'Removed the 0 after +92: numbers written with the country code leave out the leading 0.';
+  }
   if (!/^[0-9]{8,15}$/.test(digits)) {
     return { digits: '', error: 'International numbers have 8 to 15 digits including the country code.' };
   }
   if (digits.startsWith('92') && digits.length !== 12 && digits[2] === '3') {
     return { digits, error: null, warning: 'Pakistani mobile numbers have 10 digits after 92 (for example 92 300 0000000).' };
   }
-  return { digits, error: null };
+  return warning ? { digits, error: null, warning } : { digits, error: null };
 }
 
 /** WhatsApp click-to-chat link: https://wa.me/923000000000?text=... */
