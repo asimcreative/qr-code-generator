@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- WhatsApp, call and SMS presets: a number written as `+92 0300 0000000` (with the leading 0 kept after the country code) or `+44 (0)20 ...` now gives a working link. Before, the extra 0 stayed in, so the QR code opened a number that does not exist, with no warning.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
