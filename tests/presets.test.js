@@ -97,6 +97,18 @@ test('email link', () => {
   assert.equal(emailPayload({ to: 'not-an-email' }).errors.length, 1);
 });
 
+test('email address characters cannot break the mailto link', () => {
+  const { payload } = emailPayload({ to: 'r&d?team%1#x@example.com', subject: 'Hi' });
+  assert.equal(payload, 'mailto:r%26d%3Fteam%251%23x@example.com?subject=Hi');
+  const link = new URL(payload);
+  assert.equal(decodeURIComponent(link.pathname), 'r&d?team%1#x@example.com');
+  assert.equal(link.searchParams.get('subject'), 'Hi');
+  // Plus addressing stays readable.
+  assert.equal(emailPayload({ to: 'orders+karachi@example.com' }).payload, 'mailto:orders+karachi@example.com');
+  // A pasted link tail is not part of a domain.
+  assert.equal(emailPayload({ to: 'hello@example.com?subject=Hi' }).errors.length, 1);
+});
+
 test('vCard 3.0 contact', () => {
   const r = vcardPayload({
     firstName: 'Asim', lastName: 'Saleem', org: 'Studio, Karachi', title: 'Developer',

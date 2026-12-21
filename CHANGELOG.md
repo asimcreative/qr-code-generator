@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - WhatsApp, call and SMS presets: a number written as `+92 0300 0000000` (with the leading 0 kept after the country code) or `+44 (0)20 ...` now gives a working link. Before, the extra 0 stayed in, so the QR code opened a number that does not exist, with no warning.
 - Website preset (and the website field of a contact card): an address with a port but no `https://`, such as `example.com:8080/menu`, now gets `https://` like any other address. Before, `example.com:` was taken for a link type, so the QR code held an address that phones do not open.
+- Email preset: characters such as `&`, `?`, `%` and `#` before the @ are now encoded, so an address like `r&d@example.com` reaches the mail app complete. An address with a link tail (`hello@example.com?subject=Hi`) is reported as invalid instead of giving a broken link.
 
 ## 1.0.0 - 2026-12-16
 

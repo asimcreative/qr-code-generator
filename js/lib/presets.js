@@ -125,7 +125,17 @@ export function smsPayload({ phone = '', message = '', defaultCountry = '92' } =
   return result(`SMSTO:+${p.digits}:${String(message ?? '')}`, [], p.warning ? [p.warning] : []);
 }
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@?&#%/]+\.[^\s@?&#%/]+$/;
+
+/**
+ * Address for a mailto: link. Characters such as ? & % # are allowed before
+ * the @ but have a meaning in a link, so they are percent-encoded (RFC 6068).
+ */
+function mailtoAddress(address) {
+  const at = address.lastIndexOf('@');
+  const local = encodeURIComponent(address.slice(0, at)).replace(/%2B/g, '+');
+  return `${local}@${address.slice(at + 1)}`;
+}
 
 /** Email: mailto:name@example.com?subject=...&body=... */
 export function emailPayload({ to = '', subject = '', body = '' } = {}) {
@@ -134,7 +144,7 @@ export function emailPayload({ to = '', subject = '', body = '' } = {}) {
   const params = [];
   if (clean(subject)) params.push(`subject=${encodeURIComponent(subject)}`);
   if (String(body ?? '')) params.push(`body=${encodeURIComponent(body)}`);
-  return result(`mailto:${address}${params.length ? `?${params.join('&')}` : ''}`);
+  return result(`mailto:${mailtoAddress(address)}${params.length ? `?${params.join('&')}` : ''}`);
 }
 
 /** Escape text for a vCard 3.0 value. */
