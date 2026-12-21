@@ -15,12 +15,15 @@ export function textPayload({ text = '' } = {}) {
   return result(value, value ? [] : ['Enter some text.']);
 }
 
+// "example.com:8080/path" and "localhost:3000" are a host and a port, not a scheme.
+const HOST_PORT_RE = /^(?:localhost|[a-z0-9-]+(?:\.[a-z0-9-]+)+):\d{1,5}(?:[/?#]|$)/i;
+
 /** Website address; adds https:// when the scheme is missing. */
 export function urlPayload({ url = '' } = {}) {
   let value = clean(url);
   if (!value) return result('', ['Enter a web address.']);
   const warnings = [];
-  if (!/^[a-z][a-z0-9+.-]*:/i.test(value)) {
+  if (HOST_PORT_RE.test(value) || !/^[a-z][a-z0-9+.-]*:/i.test(value)) {
     value = `https://${value}`;
   } else if (/^http:/i.test(value)) {
     warnings.push('This link uses http://. Many phones warn before opening it; use https:// if the site supports it.');

@@ -22,6 +22,16 @@ test('url adds https and validates', () => {
   assert.equal(urlPayload({ url: '' }).errors.length, 1);
 });
 
+test('url with a port but no scheme still gets https', () => {
+  assert.equal(urlPayload({ url: 'example.com:8080/menu' }).payload, 'https://example.com:8080/menu');
+  assert.equal(urlPayload({ url: 'shop.example.com:8443?table=4' }).payload, 'https://shop.example.com:8443?table=4');
+  assert.equal(urlPayload({ url: 'localhost:3000' }).payload, 'https://localhost:3000');
+  // Real schemes are left alone.
+  assert.equal(urlPayload({ url: 'tel:12345' }).payload, 'tel:12345');
+  assert.equal(urlPayload({ url: 'mailto:x@example.com' }).payload, 'mailto:x@example.com');
+  assert.equal(urlPayload({ url: 'example.com:99999' }).errors.length, 1);
+});
+
 test('wifi payload and escaping', () => {
   assert.equal(wifiPayload({ ssid: 'Home', password: 'correct horse' }).payload, 'WIFI:T:WPA;S:Home;P:correct horse;;');
   assert.equal(
