@@ -1,6 +1,6 @@
 {
   "name": "qr-code-generator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Free QR code generator with its own encoder: URL, WiFi, WhatsApp, vCard, payment and bank presets, error correction L/M/Q/H, versions 1 to 40, custom colours, logo-safe area, PNG and SVG download. Runs entirely in the browser.",
   "type": "module",
   "private": true,
