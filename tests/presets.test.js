@@ -184,6 +184,7 @@ test('bank details text', () => {
 
 test('location', () => {
   assert.equal(geoPayload({ latitude: '24.8607', longitude: '67.0011' }).payload, 'geo:24.8607,67.0011');
+  assert.equal(geoPayload({ latitude: '0.0000001', longitude: '-0.00000005' }).payload, 'geo:0.0000001,-0.00000005');
   assert.equal(geoPayload({ latitude: '91', longitude: '0' }).errors.length, 1);
   assert.equal(geoPayload({ latitude: '', longitude: '' }).errors.length, 2);
 });
