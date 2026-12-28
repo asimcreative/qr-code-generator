@@ -33,6 +33,7 @@ export function printAdvice(totalModules, distanceCm = 30) {
 /** "1.2 KB" style sizes. */
 export function formatBytes(n) {
   if (n < 1024) return `${n} B`;
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  // Just under 1 MB rounds to 1024.0 KB: show it as 1.00 MB instead.
+  if (n < 1024 * 1024 && (n / 1024).toFixed(1) !== '1024.0') return `${(n / 1024).toFixed(1)} KB`;
   return `${(n / 1024 / 1024).toFixed(2)} MB`;
 }

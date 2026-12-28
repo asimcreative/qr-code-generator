@@ -59,4 +59,6 @@ test('byte sizes', () => {
   assert.equal(formatBytes(512), '512 B');
   assert.equal(formatBytes(2048), '2.0 KB');
   assert.equal(formatBytes(3 * 1024 * 1024), '3.00 MB');
+  assert.equal(formatBytes(1024 * 1024 - 1), '1.00 MB');
+  assert.equal(formatBytes(1024 * 1024 - 52), '1023.9 KB');
 });
