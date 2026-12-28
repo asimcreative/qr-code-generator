@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- File sizes just under 1 MB, such as 1,048,575 bytes, showed as `1024.0 KB`. They now show as `1.00 MB`.
 - Location preset: a very small coordinate such as `0.0000001` was written as `1e-7`, which map apps do not read. It is now written in plain decimal form.
 
 ## 1.0.1 - 2026-12-21
