@@ -265,7 +265,13 @@ export function geoPayload({ latitude = '', longitude = '' } = {}) {
   const errors = [];
   if (clean(latitude) === '' || !Number.isFinite(lat) || lat < -90 || lat > 90) errors.push('Latitude is a number from -90 to 90.');
   if (clean(longitude) === '' || !Number.isFinite(lng) || lng < -180 || lng > 180) errors.push('Longitude is a number from -180 to 180.');
-  return result(`geo:${lat},${lng}`, errors);
+  return result(`geo:${plainNumber(lat)},${plainNumber(lng)}`, errors);
+}
+
+/** A number without exponent notation: 1e-7 would read as text in a geo: link. */
+function plainNumber(n) {
+  if (!/e/i.test(String(n))) return String(n);
+  return n.toFixed(10).replace(/\.?0+$/, '') || '0';
 }
 
 export const PRESETS = {

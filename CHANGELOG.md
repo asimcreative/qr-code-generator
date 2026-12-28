@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Location preset: a very small coordinate such as `0.0000001` was written as `1e-7`, which map apps do not read. It is now written in plain decimal form.
+
 ## 1.0.1 - 2026-12-21
 
 ### Fixed
